@@ -1,17 +1,22 @@
 [project]
-name = "llm-sdk"
-version = "0.1.0"
-description = "LLM SDK for local model inference"
+name = "call-me-maybe"
+version = "1.0.0"
+description = "Function calling using constrained decoding"
 requires-python = ">=3.10"
 dependencies = [
-    "torch>=2.0.0",
-    "transformers>=4.40.0",
-    "huggingface-hub>=0.20.0",
+    "numpy",
+    "pydantic",
+    "llm-sdk"
 ]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[dependency-groups]
+dev = [
+    "flake8",
+    "mypy",
+]
 
-[tool.hatch.build.targets.wheel]
-packages = ["llm_sdk"]
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+llm-sdk = { path = "llm_sdk" }
