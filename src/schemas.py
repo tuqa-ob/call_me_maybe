@@ -1,6 +1,5 @@
-import json
 from typing import Literal
-from pydantic import BaseModel
+from pydantic import BaseModel, TypeAdapter
 
 
 ParameterType = Literal["string", "number", "integer", "boolean"]
@@ -11,16 +10,9 @@ class ParameterDefinition(BaseModel):
 
 
 class FunctionDefinition(BaseModel):
-    # الحقول هون
+    name: str
+    description: str
+    parameters: dict[str, ParameterDefinition]
+    returns: ParameterDefinition
 
-
-def load_definitions(path: str) -> list[dict]:
-    try:
-        with open(path, "r") as file:
-            definitions = json.load(file)
-    except FileNotFoundError:
-        raise ValueError(f"File not found: {path}")
-    except json.JSONDecodeError:
-        raise ValueError(f"Invalid JSON file: {path}")
-
-    return definitions
+FunctionDefinitions = TypeAdapter(list[FunctionDefinition])
